@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>StudBot – Roblox tools for Discord</title>
-<meta name="claude:search" content="Website for StudBot, a Roblox Discord bot. Shows the bot's slash commands (/profile, /help, /version, /ping, /mute, /unmute, /ban, /unban, /kick) organized in collapsible categories and an invite button. Light snow-white design with a raised square stud pattern; also known as a Roblox Discord bot landing page.">
+<meta name="claude:search" content="Website for StudBot, a Roblox Discord bot. Shows the bot's slash commands (/profile, /verify, /help, /version, /ping, /mute, /unmute, /ban, /unban, /kick) organized in collapsible categories and an invite button. Light snow-white design with a raised square stud pattern; also known as a Roblox Discord bot landing page.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
@@ -59,7 +59,8 @@ footer p{margin:0}
 @media(max-width:780px){.hero,.demo{grid-template-columns:1fr}.hero{padding:32px 0 56px}}
 @media(prefers-reduced-motion:no-preference){.hero .logo{animation:rise 1.4s cubic-bezier(.22,1,.36,1) both}@keyframes rise{from{opacity:0;transform:translateY(12px) rotate(-2deg)}}.btn{transition:filter .35s ease,transform .25s ease,box-shadow .25s ease}.cmd{transition:border-color .4s ease,transform .4s cubic-bezier(.22,1,.36,1)}.body{transition:grid-template-rows .6s cubic-bezier(.22,1,.36,1)}.grp i{transition:transform .5s cubic-bezier(.22,1,.36,1),margin .5s cubic-bezier(.22,1,.36,1)}.grp{transition:border-color .35s ease}.inn{transition:visibility 0s .6s}.gb.open .inn{transition-delay:0s}}
 .logo{display:flex;justify-content:center}.logo img{width:min(100%,380px);height:auto;border-radius:28px;background:#fff;box-shadow:0 18px 0 -6px var(--line)}
-@media(max-width:560px){.wrap{padding:0 18px}body::before{-webkit-mask-size:100% 100%,200px 200px;mask-size:100% 100%,200px 200px;opacity:.7}.hero{gap:28px;padding:20px 0 48px}.logo img{width:min(72%,260px)}.hero .btn,.cta .btn{display:block;text-align:center;width:100%}.cmds,.cta{padding-bottom:48px}h2{font-size:1.7rem}.cta .box{padding:24px;gap:18px}.inn{grid-template-columns:1fr}}
+@media(max-width:780px){.hero .logo{order:-1}}
+@media(max-width:560px){.wrap{padding:0 18px}body::before{-webkit-mask-size:100% 100%,200px 200px;mask-size:100% 100%,200px 200px;opacity:.7}.hero{gap:28px;padding:20px 0 48px}.logo img{width:min(52%,190px)}.hero .btn,.cta .btn{display:block;text-align:center;width:100%}.cmds,.cta{padding-bottom:48px}h2{font-size:1.7rem}.cta .box{padding:24px;gap:18px}.inn{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -85,8 +86,9 @@ footer p{margin:0}
 <p class="sub">Open a category to see its commands.</p>
 <div class="demo">
 <div class="list" id="list">
-<section class="gb open"><button class="grp" aria-expanded="true"><span>Roblox<em>1</em></span><i></i></button><div class="body"><div class="inn">
+<section class="gb open"><button class="grp" aria-expanded="true"><span>Roblox<em>2</em></span><i></i></button><div class="body"><div class="inn">
 <div class="cmd"><b>/profile</b><span>Find Roblox accounts and Rolimon’s groups.</span></div>
+<div class="cmd"><b>/verify</b><span>Link your Roblox account to your Discord account.</span></div>
 </div></div></section>
 <section class="gb"><button class="grp" aria-expanded="false"><span>Utilities<em>3</em></span><i></i></button><div class="body"><div class="inn">
 <div class="cmd"><b>/help</b><span>Commands and information about the bot.</span></div>
