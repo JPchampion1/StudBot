@@ -71,6 +71,38 @@ footer p{margin:0}
 .aibox .tag{display:inline-block;background:rgba(255,255,255,.2);border-radius:999px;padding:3px 12px;font-weight:600;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
 .aibox code{background:rgba(255,255,255,.18);border-radius:6px;padding:1px 7px;font-weight:600}
 .aibox .btn{background:#fff;color:#1d2f7a;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.typed{margin-top:16px;display:inline-flex;align-items:center;min-width:min(100%,330px);min-height:42px;background:rgba(0,0,0,.25);border-radius:10px;padding:8px 14px;font:600 .95rem ui-monospace,SFMono-Regular,Menlo,monospace}
+.typed i{width:2px;height:1.1em;background:#fff;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+html.js .rv{opacity:0}
+html.js .rv.on{opacity:1;animation:up .9s cubic-bezier(.22,1,.36,1) var(--d,0s) backwards}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}
+header{animation:down .9s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes down{from{opacity:0;transform:translateY(-16px)}}
+.logo img{animation:float 6s ease-in-out infinite;transition:transform .35s ease-out}
+@keyframes float{50%{translate:0 -14px}}
+body::before{animation:drift 50s linear infinite;transform:translateY(calc(var(--sy,0)*-.2px))}
+@keyframes drift{to{-webkit-mask-position:0 0,320px 320px;mask-position:0 0,320px 320px}}
+@media(max-width:560px){body::before{animation-name:drift2}@keyframes drift2{to{-webkit-mask-position:0 0,200px 200px;mask-position:0 0,200px 200px}}}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-130%)}
+.btn:hover::after{transform:translateX(130%);transition:transform .8s ease}
+.cta .btn{animation:pulse 3.2s ease-out 1s infinite}
+.aibox .btn{animation:pulse2 3.2s ease-out 1s infinite}
+@keyframes pulse{0%{box-shadow:0 3px 0 rgba(0,0,0,.25),0 0 0 0 rgba(47,111,237,.5)}70%,100%{box-shadow:0 3px 0 rgba(0,0,0,.25),0 0 0 16px rgba(47,111,237,0)}}
+@keyframes pulse2{0%{box-shadow:0 3px 0 rgba(0,0,0,.25),0 0 0 0 rgba(255,255,255,.6)}70%,100%{box-shadow:0 3px 0 rgba(0,0,0,.25),0 0 0 16px rgba(255,255,255,0)}}
+.aibox{position:relative;overflow:hidden;background-size:220% 220%;animation:grad 9s ease-in-out infinite}
+@keyframes grad{50%{background-position:100% 100%}}
+.aibox::after{content:"";position:absolute;width:300px;height:300px;right:-80px;top:-120px;border-radius:50%;background:radial-gradient(rgba(255,255,255,.35),transparent 65%);animation:orb 8s ease-in-out infinite;pointer-events:none}
+@keyframes orb{50%{translate:-60px 50px;scale:1.2}}
+.aibox>*{position:relative;z-index:1}
+.cmd{transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s ease,border-color .3s ease}
+.cmd:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 14px 26px -14px rgba(47,111,237,.55)}
+.cmd b{transition:background .3s,color .3s}.cmd:hover b{background:var(--accent);color:var(--onacc)}
+.pill{transition:transform .3s ease}.pill:hover{transform:translateY(-2px)}
+.bar{position:fixed;top:0;left:0;right:0;height:3px;background:var(--accent);transform-origin:0 50%;transform:scaleX(var(--p,0));z-index:60}
+}
 </style>
 </head>
 <body>
@@ -131,5 +163,25 @@ footer p{margin:0}
 
 <footer><p>StudBot is not affiliated with Roblox Corporation, Rolimon’s or Discord.</p></footer>
 </div>
+<script>
+(function(){
+if(!matchMedia("(prefers-reduced-motion: no-preference)").matches)return;
+var d=document,h=d.documentElement;h.classList.add("js");
+function rv(sel,step,base){d.querySelectorAll(sel).forEach(function(e,i){e.classList.add("rv");e.style.setProperty("--d",((base||0)+i*(step||0))+"s")})}
+rv(".hero>div:first-child>*",.1,.15);rv(".ai");rv(".cmds h2,.cmds .sub",.1);rv(".grp");rv(".cta .box");rv("footer");
+d.querySelectorAll(".inn").forEach(function(g){g.querySelectorAll(".cmd").forEach(function(c,i){c.classList.add("rv");c.style.setProperty("--d",(i*.09)+"s")})});
+var els=d.querySelectorAll(".rv");
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})},{threshold:.12,rootMargin:"0px 0px -5% 0px"});els.forEach(function(e){io.observe(e)})}else{els.forEach(function(e){e.classList.add("on")})}
+var lg=d.querySelector(".logo img");
+if(lg&&matchMedia("(hover:hover)").matches){addEventListener("pointermove",function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;lg.style.transform="perspective(700px) rotateY("+x*18+"deg) rotateX("+(-y*18)+"deg)"},{passive:true})}
+var bar=d.createElement("div");bar.className="bar";d.body.appendChild(bar);var t=0;
+function sc(){t=0;var m=h.scrollHeight-innerHeight;h.style.setProperty("--p",m>0?scrollY/m:0);h.style.setProperty("--sy",scrollY)}
+addEventListener("scroll",function(){if(!t)t=requestAnimationFrame(sc)},{passive:true});sc();
+var box=d.querySelector(".aibox>div");
+if(box){var line=d.createElement("div");line.className="typed";line.innerHTML="<span></span><i></i>";box.appendChild(line);
+var ph=["/ai what can you do?","/ai help me with my Roblox game","/ai tell me a fun fact"],pi=0,ci=0,dl=false,sp=line.firstChild;
+(function tick(){var s=ph[pi];if(!dl){ci++;sp.textContent=s.slice(0,ci);if(ci===s.length){dl=true;return setTimeout(tick,1600)}return setTimeout(tick,55)}ci--;sp.textContent=s.slice(0,ci);if(ci===0){dl=false;pi=(pi+1)%ph.length;return setTimeout(tick,350)}setTimeout(tick,28)})();}
+})();
+</script>
 </body>
 </html>
